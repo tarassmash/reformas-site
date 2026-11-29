@@ -44,7 +44,9 @@ app.get('/', (req, res) => {
   const c = C();
   const pref = (req.acceptsLanguages(...LANGS) || c.site.defaultLang || 'es');
   res.set('Vary', 'Accept-Language');
-  res.redirect(302, '/' + pref);
+  // keep ad / UTM parameters through the language redirect
+  const q = req.originalUrl.indexOf('?');
+  res.redirect(302, '/' + pref + (q < 0 ? '' : req.originalUrl.slice(q)));
 });
 
 app.get(['/en', '/es', '/ru'], (req, res) => {
