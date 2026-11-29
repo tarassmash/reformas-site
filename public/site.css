@@ -246,7 +246,7 @@ h1,h2,h3{font-weight:700}
 @media (max-width:900px){.ph-hero{aspect-ratio:4/3}}
 .ftr{background:var(--primary)}
 .gal figcaption{font-style:normal}
-@media (max-width:560px){.hdr-in{gap:10px}.brand{white-space:normal;line-height:1.15;font-size:1.05rem;min-width:0;flex:1}.brand-mark{display:none}.hdr-act{gap:6px;margin-left:auto}}
+@media (max-width:560px){.lang{padding:4px 6px;font-size:.78rem}.hdr-phone{display:none}.hdr-in{gap:10px}.brand{white-space:normal;line-height:1.15;font-size:1.05rem;min-width:0;flex:1}.brand-mark{display:none}.hdr-act{gap:6px;margin-left:auto}}
 
 .ba{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius)}
 .ba-after,.ba-before{position:absolute;inset:0}

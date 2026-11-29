@@ -162,7 +162,7 @@
         ta.value = val ?? ''; return wrap(f, ta, cnt);
       }
       case 'i18n': case 'i18nArea': {
-        const v = val && typeof val === 'object' ? val : { en: '', es: '' };
+        const v = val && typeof val === 'object' ? val : { es: '', en: '', ru: '' };
         if (!val || typeof val !== 'object') setAtSilent(content, path, v);
         const mk = (lang) => {
           const el = f.type === 'i18n' ? h('input', { type: 'text', value: v[lang] ?? '' }) : h('textarea', {});
@@ -170,7 +170,7 @@
           el.addEventListener('input', (e) => { setAt(content, [...path, lang], e.target.value); refreshTitles(); });
           return h('div', { class: 'l', 'data-l': lang.toUpperCase() }, el);
         };
-        return wrap(f, h('div', { class: 'duo' }, mk('en'), mk('es')));
+        return wrap(f, h('div', { class: 'duo' }, mk('es'), mk('en'), mk('ru')));
       }
       case 'bool': {
         const inp = h('input', { type: 'checkbox', onchange: (e) => setAt(content, path, e.target.checked) });
@@ -228,7 +228,7 @@
 
   function emptyFrom(itemSchema) {
     const o = {};
-    for (const f of itemSchema) o[f.k] = f.type === 'i18n' || f.type === 'i18nArea' ? { en: '', es: '' } : f.type === 'bool' ? false : '';
+    for (const f of itemSchema) o[f.k] = f.type === 'i18n' || f.type === 'i18nArea' ? { es: '', en: '', ru: '' } : f.type === 'bool' ? false : '';
     return o;
   }
   const titleEls = [];

@@ -65,7 +65,7 @@ a{color:var(--accent)}
 .f input:focus,.f textarea:focus,.f select:focus{outline:2px solid #3c6df033;border-color:var(--accent)}
 .counter{font-weight:500;color:var(--muted);font-size:12px}
 .counter.over{color:var(--bad)}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .duo .l{position:relative}
 .duo .l::before{content:attr(data-l);position:absolute;top:-7px;left:9px;background:#fff;font-size:10.5px;font-weight:700;color:var(--muted);padding:0 4px;letter-spacing:.06em}
 @media (max-width:700px){.duo{grid-template-columns:1fr}}

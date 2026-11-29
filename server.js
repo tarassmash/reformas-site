@@ -47,20 +47,20 @@ app.get('/', (req, res) => {
   res.redirect(302, '/' + pref);
 });
 
-app.get(['/en', '/es'], (req, res) => {
+app.get(['/en', '/es', '/ru'], (req, res) => {
   const lang = req.path.slice(1);
   res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   res.type('html').send(renderHome(C(), lang, BASE(req)));
 });
-app.get(['/en/', '/es/'], (req, res) => res.redirect(301, req.path.slice(0, -1)));
+app.get(['/en/', '/es/', '/ru/'], (req, res) => res.redirect(301, req.path.slice(0, -1)));
 
-app.get(/^\/(en|es)\/p\/([\w-]+)$/, (req, res, next) => {
+app.get(/^\/(en|es|ru)\/p\/([\w-]+)$/, (req, res, next) => {
   const page = C().pages.find((p) => p.slug === req.params[1]);
   if (!page) return next();
   res.type('html').send(renderPage(C(), req.params[0], BASE(req), page));
 });
 
-app.get(/^\/(en|es)\.md$/, (req, res) => {
+app.get(/^\/(en|es|ru)\.md$/, (req, res) => {
   res.type('text/markdown; charset=utf-8').send(seo.pageMarkdown(C(), req.params[0], BASE(req)));
 });
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(seo.robots(C(), BASE(req))));
@@ -204,8 +204,8 @@ app.use('/admin', express.static(path.join(__dirname, 'admin'), { index: false }
 
 // ---------- 404 ----------
 app.use((req, res) => {
-  const lang = req.path.startsWith('/en') ? 'en' : 'es';
-  res.status(404).type('html').send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404</title><style>body{font:18px system-ui;display:grid;place-items:center;min-height:90vh;margin:0;background:#f4f3f0;color:#17191c;text-align:center}a{color:#17191c}</style><div><h1>404</h1><p>${lang === 'es' ? 'Página no encontrada.' : 'Page not found.'}</p><p><a href="/${lang}">${lang === 'es' ? 'Volver al inicio' : 'Back to home'}</a></p></div>`);
+  const lang = (/^\/(en|ru)(\/|$)/.exec(req.path) || [])[1] || 'es';
+  res.status(404).type('html').send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404</title><style>body{font:18px system-ui;display:grid;place-items:center;min-height:90vh;margin:0;background:#f4f3f0;color:#17191c;text-align:center}a{color:#17191c}</style><div><h1>404</h1><p>${{ es: 'Página no encontrada.', en: 'Page not found.', ru: 'Страница не найдена.' }[lang]}</p><p><a href="/${lang}">${{ es: 'Volver al inicio', en: 'Back to home', ru: 'На главную' }[lang]}</a></p></div>`);
 });
 
 app.listen(PORT, () => {

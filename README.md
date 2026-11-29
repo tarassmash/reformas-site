@@ -1,6 +1,6 @@
 # Reformas — сайт по ремонту и строительству
 
-Одностраничный сайт (ES/EN) с админ-панелью `/admin`, заявками, уведомлениями в Telegram и SEO.
+Одностраничный сайт (ES/EN/RU) с админ-панелью `/admin`, заявками, уведомлениями в Telegram и SEO.
 
 ## Railway
 1. New Project → Deploy from GitHub repo → этот репозиторий (используется `Dockerfile`).
