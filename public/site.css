@@ -277,3 +277,4 @@ h1,h2,h3{font-weight:700}
 .ba:focus-within{outline:0}
 .ba:has(input:focus-visible){outline:3px solid var(--primary);outline-offset:2px}
 .ba-line::after{content:"\2039\00a0\00a0\203A";position:absolute;top:50%;left:50%;width:48px;height:48px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--accent);color:var(--primary);font:700 24px/1 system-ui,sans-serif;box-shadow:0 2px 12px #0006}
+.gal:has(figure.tall){max-width:920px;margin-inline:auto;align-items:start}

@@ -86,6 +86,15 @@ document.querySelectorAll('.ba').forEach(function (box) {
     var r = box.getBoundingClientRect();
     set((x - r.left) / r.width * 100);
   }
+  // give the frame the shape of the photo, so phone (vertical) shots are not cut
+  var main = box.querySelector('.ba-after img');
+  function fit() {
+    if (!main.naturalWidth) return;
+    var ratio = Math.max(0.75, Math.min(1.6, main.naturalWidth / main.naturalHeight));
+    box.style.aspectRatio = ratio;
+    box.parentNode.classList.toggle('tall', ratio < 1);
+  }
+  if (main) { main.addEventListener('load', fit); if (main.complete) fit(); }
   range.addEventListener('input', function () { set(+range.value); });
   box.addEventListener('pointerdown', function (e) {
     if (e.button > 0) return;
