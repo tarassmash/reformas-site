@@ -264,3 +264,5 @@ h1,h2,h3{font-weight:700}
 .brand-mark,.brand-inv .brand-mark{width:34px;height:34px;flex:none;border-radius:7px;background:url(/favicon.svg) center/contain no-repeat}
 .brand-inv .brand-mark{box-shadow:0 0 0 1px #ffffff40}
 @media (max-width:560px){.brand-mark{display:block;width:28px;height:28px}.brand{gap:8px;font-size:.95rem}}
+.hdr-fb{display:inline-flex;align-items:center;justify-content:center;align-self:center;color:#1877f2;padding:4px 6px}
+.hdr-fb svg{width:20px;height:20px}
