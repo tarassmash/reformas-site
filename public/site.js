@@ -73,3 +73,8 @@
     });
   }
 })();
+
+// before/after sliders
+document.querySelectorAll('.ba input').forEach(function (r) {
+  r.addEventListener('input', function () { r.parentNode.style.setProperty('--pos', r.value + '%'); });
+});
