@@ -74,7 +74,38 @@
   }
 })();
 
-// before/after sliders
-document.querySelectorAll('.ba input').forEach(function (r) {
-  r.addEventListener('input', function () { r.parentNode.style.setProperty('--pos', r.value + '%'); });
+// before/after sliders: drag or tap anywhere on the photo; the range input stays for keyboards
+document.querySelectorAll('.ba').forEach(function (box) {
+  var range = box.querySelector('input'), start = null, dragging = false;
+  function set(v) {
+    v = Math.max(0, Math.min(100, v));
+    range.value = v;
+    box.style.setProperty('--pos', v + '%');
+  }
+  function at(x) {
+    var r = box.getBoundingClientRect();
+    set((x - r.left) / r.width * 100);
+  }
+  range.addEventListener('input', function () { set(+range.value); });
+  box.addEventListener('pointerdown', function (e) {
+    if (e.button > 0) return;
+    start = { x: e.clientX, y: e.clientY };
+    dragging = e.pointerType === 'mouse';
+    if (dragging) { e.preventDefault(); box.setPointerCapture(e.pointerId); at(e.clientX); }
+  });
+  box.addEventListener('pointermove', function (e) {
+    if (!start) return;
+    if (!dragging) {
+      var dx = Math.abs(e.clientX - start.x), dy = Math.abs(e.clientY - start.y);
+      if (dx < 4 || dx < dy) return; // a vertical swipe scrolls the page
+      dragging = true;
+      box.setPointerCapture(e.pointerId);
+    }
+    at(e.clientX);
+  });
+  box.addEventListener('pointerup', function (e) {
+    if (start && !dragging) at(e.clientX); // a tap jumps to that point
+    start = null; dragging = false;
+  });
+  box.addEventListener('pointercancel', function () { start = null; dragging = false; });
 });
