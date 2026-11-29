@@ -266,3 +266,5 @@ h1,h2,h3{font-weight:700}
 @media (max-width:560px){.brand-mark{display:block;width:28px;height:28px}.brand{gap:8px;font-size:.95rem}}
 .hdr-fb{display:inline-flex;align-items:center;justify-content:center;align-self:center;color:#1877f2;padding:4px 6px}
 .hdr-fb svg{width:20px;height:20px}
+.gal figure.tall .ba{aspect-ratio:3/4}
+.gal figure.tall:only-child{grid-column:1/-1;width:100%;max-width:480px;justify-self:center}
