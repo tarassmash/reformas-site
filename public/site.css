@@ -268,3 +268,5 @@ h1,h2,h3{font-weight:700}
 .hdr-fb svg{width:20px;height:20px}
 .gal figure.tall .ba{aspect-ratio:3/4}
 .gal figure.tall:only-child{grid-column:1/-1;width:100%;max-width:480px;justify-self:center}
+/* uploaded logo: same height as the header buttons, whatever size the file is */
+.brand img{height:32px;width:auto;max-width:140px;object-fit:contain;flex:none;border-radius:6px}
